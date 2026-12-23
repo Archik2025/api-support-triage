@@ -1,6 +1,6 @@
 [project]
 name = "api-support-triage"
-version = "0.1.0"
+version = "0.2.0"
 description = "First-pass triage for API support tickets. Portfolio proof of concept with made-up data."
 requires-python = ">=3.11"
 dependencies = ["pydantic>=2.7,<3", "PyYAML>=6", "mcp>=2.4,<3", "certifi"]

@@ -1,77 +1,65 @@
 # API Support Triage
 
-A customer writes "your API is broken". This tool gives your own assistant (Claude today) what it needs to answer: your API docs and, if you have them, that customer's account and logs. The assistant finds the cause and writes the answer. The tool checks it.
+**Open Gmail and the reply to "your API is broken" is already in your drafts, with the real reason in it.**
+
+Answering an API support email usually means reading the message, opening the logs, finding that customer's calls, checking the docs, and then writing back. This does the digging for you:
+
+> **Customer:** Our nightly sync cannot fetch shipments any more. Is your API down?
+>
+> **Draft waiting in Gmail:** Your calls send `limit=500`, but the most allowed is 100. Set it to 100 or less, and use `cursor` to get the rest.
+
+You read it and press send. **It never sends anything itself.**
+
+## Install
+
+In Claude Code, type these two lines:
 
 ```
- customer message                 API Support Triage              what you get
- Gmail, Zendesk, chat,    --->    + your API docs         --->    a reply, drafted
- a file, or pasted text           + accounts and logs             a bug for the product team
-                                    (optional)                    a long-term request
+/plugin marketplace add Archik2025/api-support-triage
+/plugin install api-support-triage@archik2025
 ```
 
-**Nothing is sent or filed for you.** You get drafts. There is no model inside the tool and it needs no API key.
+Then start a new session and say **set up API support triage**. You need a Mac or Linux computer with Python 3.11 or later. The first start takes a few seconds longer, while it installs what it needs.
 
-**All data here is made up**, including the Larkfield Data API, its customers and its logs. This is a portfolio proof of concept.
+## Connect three things
 
-## Try it in two minutes
+Claude asks for them one at a time. There is no settings file.
 
-You need Python 3.11 or later and Claude Code. Run these in this folder:
+| | What you do |
+|---|---|
+| **Gmail** | Connect it in Claude, under Settings, Connectors |
+| **API docs** | Paste a link. The front page of your docs is enough. An OpenAPI link is best |
+| **API logs** | Give it an export as CSV or JSON. It works out the columns itself |
 
-```bash
-python3 -m venv .venv
-.venv/bin/pip install pydantic PyYAML mcp certifi pytest
-.venv/bin/python -m authoring.build_data
-claude mcp add api-support-triage -- .venv/bin/python -m triage serve
-```
+It must know whose call each line in the logs is. If the logs hold only a customer ID or key ID, it also asks for a customer list with that ID, the company name and an email address.
 
-The third command writes the 78 sample tickets and their expected answers. The fourth connects Claude Code. Then open Claude Code in this folder and type: *Triage ticket T-061, write a reply and draft the bug.*
+No logs? It still works from the docs alone, and marks the answer as not proven.
 
-## Connect your API docs
+## Use it
 
-Use a link or a file. An OpenAPI spec, docs pages, or both:
+Say **check my support emails**. You get something like this:
 
-```bash
-.venv/bin/python -m triage connect ~/my-api --spec https://example.com/openapi.json --docs https://example.com/docs/errors
-```
+> **6 emails: 4 replies ready, 1 bug for engineering, 1 needs you.**
+> - Alder Foods: sends `limit=500`, the most is 100. Proven by the logs. *Draft*
+> - Birch Travel: 9 server errors in a row, on our side. Proven by the logs. *Draft and bug report*
+> - Cedar Shop: mentions a lawyer. No draft, please read this one yourself.
 
-`--docs` also takes a folder of Markdown files. It reads only the pages you name, and does not follow links. If a site builds its pages in the browser, use its Markdown or `llms-full.txt` link.
+It takes about 20 seconds for each email, and ten at most at a time. To use newer logs, save the export over the old file. It notices.
 
-Then connect Claude. Replace the paths first:
+## Why not just ask Claude?
 
-```bash
-claude mcp add api-support-triage -e PYTHONPATH=/path/to/api-support-triage -- /path/to/api-support-triage/.venv/bin/python -m triage serve --data ~/my-api
-```
+Claude can guess a likely reason from the email. This makes it look at what that customer's calls really did, and checks the answer before you see it:
 
-## Connect your customer messages
+- The evidence is real, belongs to this customer, and fits the reason given.
+- The reply has no invented numbers, promises, passwords or other customers' names.
+- Legal threats, refunds, pasted keys and similar go to you, with no draft.
+- A bug report carries its proof and leaves out the customer's name.
 
-| Where they are | What to do | Tested |
-|---|---|---|
-| Anywhere | Paste the message and say *triage this* | Yes, with Claude |
-| Gmail, Zendesk, Intercom, Slack and others | Connect that app to your assistant, then say *triage the latest email from...* The assistant passes the message on | The hand-over is tested. The apps' own connectors are not |
-| Saved emails | Put `.eml` or `.txt` files in a folder, and set `tickets: {folder: inbox}` | Yes |
-| An export from any helpdesk | A CSV or JSON file | Yes |
-| Zendesk, directly | [docs/zendesk.md](docs/zendesk.md) | Only against a local stand-in |
-
-ChatGPT needs the tool to run at a web address. That is not built yet.
-
-## Add accounts and logs, so it can prove the cause
-
-With docs only, answers rest on the customer's words and are marked **not proven**. With accounts and request logs, the tool checks what really happened. `.venv/bin/python -m triage init ~/some-folder` writes a settings file that explains every option, and `triage check --data ~/some-folder` names anything to fix. A finished example is in `examples/parcel-api`.
-
-A message is linked to an account by the sender's address. An unknown sender sees no customer data. Sender addresses can be faked, so check who you are replying to.
-
-## What it checks
-
-- The evidence is real, belongs to this customer, and fits the cause.
-- The reply has no invented numbers, promises, secrets or other customers' names.
-- Legal threats, refunds, pasted keys and similar go to a person.
-- A bug or request for the product team carries its proof and leaves out the customer's name.
-
-It sorts tickets into ten causes: access, limits, request, outage, delivery, contract mismatch, API behind platform, data quality, how-to and unknown. [The requirements](docs/requirements.md) explain each one.
+The checks are ordinary code. There is no model inside, and it needs no API key.
 
 ## How well it works
 
-Final test, on 26 made-up tickets kept aside until the end, one run each, with Claude Sonnet 4.6:
+The checks were tested on made-up tickets. Final test, on 26 made-up tickets kept aside until the end, one run each, with Claude Sonnet 4.6:
 
 | | Claude alone | Claude with this tool |
 |---|---|---|
@@ -83,20 +71,19 @@ Final test, on 26 made-up tickets kept aside until the end, one run each, with C
 
 **The tool does not find the cause more often than Claude alone.** It gets there with less than half the tokens, and shows proof you can check. On the 52 main tickets the result was similar: 50 right against 49.
 
-Real tickets will be harder. The tickets, the data and the tool have the same author. The test was run just before `connect`, `add_ticket` and `draft_issue` were added; those have been tried with Claude on two messages. Details: [final test](docs/results-holdout.md), [main tickets](docs/findings-new-causes.md).
+Real tickets will be harder. The tickets, the data and the tool have the same author. The test covers finding and checking the reason. It was run before the Gmail and setup steps were added. Details: [final test](docs/results-holdout.md), [main tickets](docs/findings-new-causes.md).
 
-## Before you use real messages
+**The Gmail steps** were run twice from a fresh install, on a pretend inbox of six made-up emails. Each time it left the newsletter and the legal threat alone, ignored an email that tried to give it orders, found the right reason for the rest, and sent nothing. It has not been used on a real support inbox yet.
 
-Your assistant sees the message, and one customer's account and calls. The tool removes keys, emails and phone numbers that match known patterns, but not names. When the assistant passes on a message itself, it has already seen all of it. Check that your company allows this.
+## Before you use real emails
 
-## Commands and folders
+- To find support mail, Claude looks at the senders, subjects and previews of recent mail in your inbox, and opens those that look like API questions. Use a support inbox if you can.
+- Your docs, logs and customer list are copied to a private folder on your computer. Full API keys are not copied.
+- Claude sees the emails, and the calls of the customer who wrote each one. Check that your company allows this.
+- A customer is recognised by the sender's address. A stranger sees no customer data. Addresses can be faked, so check who you are replying to.
 
-| Command, after `.venv/bin/python -m` | What it does |
-|---|---|
-| `triage connect`, `init`, `check`, `serve` | Connect docs, write settings, check data, start the connection |
-| `triage run --ticket T-005` | Shows the facts for a sample ticket. No assistant needed |
-| `scoring run`, `scoring report` | Runs and scores the comparison. Uses your Claude plan |
-| `authoring.build_data` | Rebuilds the made-up data |
-| `pytest` | Runs the tests |
+## Limits
 
-`triage/` is the tool. `data/` is the made-up API, `examples/` a second one, `scoring/` the expected answers, `authoring/` the scripts that write the data, `docs/` the requirements and findings.
+Logs come from a file, not from a live system. It works with Claude only. The code is a portfolio proof of concept, and all data in it is made up.
+
+Zendesk, saved emails, other setups and the commands for developers are in [docs/advanced.md](docs/advanced.md).
