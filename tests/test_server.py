@@ -39,3 +39,8 @@ def test_notes_are_off_by_default_and_need_a_passing_reply(tmp_path):
 def test_the_pasted_key_never_reaches_the_assistant(tmp_path):
     _, results = talk(tmp_path, ("list_tickets", {}), ("get_case", {"ticket_id": "T-004"}))
     assert all("9f3kQ7tZ" not in r.model_dump_json() for r in results)
+
+
+def test_a_wrong_ticket_id_says_so(tmp_path):
+    _, (missing,) = talk(tmp_path, ("get_case", {"ticket_id": "T-999"}))
+    assert missing.is_error and "There is no ticket" in missing.content[0].text
