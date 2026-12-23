@@ -1,6 +1,8 @@
-# API Support Triage: Requirements, version 5
+# API Support Triage: Requirements, version 6
 
 Status: the new list of causes was approved on 22 December 2026. Version 4 adds three causes for problems that API teams often see: deliveries, broken promises in the docs, and an API that is behind the platform. To stay at ten, six older causes were merged into three. Their checks did not change. Version 3 swapped the roles, after the [first comparison](findings-stage-4.md). Parts of [version 1](requirements-v1.md) that are not mentioned here still apply: the made-up company, the redaction and always-escalate rules, and the ban on real company data.
+
+Version 6 adds the plugin: one install, a guided setup for Gmail, docs and logs, and one command to check support emails.
 
 ## 1. What it is
 
@@ -27,6 +29,7 @@ A tool that helps an assistant find the cause of an API support ticket, using pr
 | `draft_issue` | Writes a bug or a long-term request for the product team, with its proof. It files nothing |
 | `save_note` | Saves an answer that passed the check as an internal note. Off until the owner turns it on |
 | `search_docs` | Searches the docs. Only there when the docs are too long to send whole |
+| `setup_status`, `connect_docs`, `connect_logs` | Plugin only. Connect a docs link and a log file. They work out the columns, and stop to ask when it is not clear which customer made a call |
 
 No tool sends a reply to a customer. No tool accepts an account ID, so an assistant cannot ask for another customer's data.
 

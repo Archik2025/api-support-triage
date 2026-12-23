@@ -6,7 +6,7 @@ The tool reads open tickets and, if you turn it on, saves internal notes. It can
 
 ## What you need
 
-- A folder with a working `triage.yaml` for your spec, docs, accounts and logs. See the README.
+- A folder with a working `triage.yaml` for your spec, docs, accounts and logs. See [Using it without the plugin](advanced.md).
 - A Zendesk admin.
 
 Zendesk is ending API tokens. Accounts made on or after 28 July 2026 cannot use them, so this uses an OAuth client.
