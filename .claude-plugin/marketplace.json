@@ -1,0 +1,16 @@
+{
+  "name": "archik2025",
+  "owner": {
+    "name": "Archik2025"
+  },
+  "plugins": [
+    {
+      "name": "api-support-triage",
+      "source": "./",
+      "description": "Reads API support emails in Gmail, finds the real reason in your API docs and logs, and leaves a checked reply in your drafts."
+    }
+  ],
+  "metadata": {
+    "description": "API Support Triage"
+  }
+}

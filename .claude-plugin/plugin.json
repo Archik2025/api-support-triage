@@ -1,0 +1,13 @@
+{
+  "name": "api-support-triage",
+  "version": "0.2.0",
+  "description": "Reads API support emails in Gmail, finds the real reason in your API docs and logs, and leaves a checked reply in your drafts. It never sends anything.",
+  "author": { "name": "Archik2025" },
+  "homepage": "https://github.com/Archik2025/api-support-triage",
+  "mcpServers": {
+    "api-support-triage": {
+      "command": "python3",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/plugin/start.py", "${CLAUDE_PLUGIN_DATA}"]
+    }
+  }
+}
