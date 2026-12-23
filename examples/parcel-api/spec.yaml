@@ -1,0 +1,22 @@
+openapi: 3.1.0
+info: {title: Wrenfold Parcel API, version: "2"}
+servers: [{url: "https://api.wrenfold.example/v2"}]
+components:
+  parameters:
+    Cursor: {name: cursor, in: query, schema: {type: string}}
+    Limit: {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 50}}
+  schemas:
+    State: {type: string, enum: [created, moving, delivered]}
+paths:
+  /parcels:
+    parameters: [{$ref: "#/components/parameters/Cursor"}, {$ref: "#/components/parameters/Limit"}]
+    get:
+      summary: List parcels
+      parameters: [{name: state, in: query, schema: {$ref: "#/components/schemas/State"}}]
+      responses: {"200": {description: OK}}
+  /parcels/{parcelId}:
+    get: {summary: Get one parcel, responses: {"200": {description: OK}}}
+  /labels:
+    post: {summary: Make a label, responses: {"201": {description: Made}}}
+  /webhooks:
+    get: {summary: List webhooks, responses: {"200": {description: OK}}}

@@ -1,0 +1,31 @@
+# The doc sections that explain each failure. They are always shown when that failure is found.
+# Change these for your own docs.
+docs:
+  auth: [authentication.md#key-expiry, authentication.md#key-format, authentication.md#sending-your-key, authentication.md#replacing-a-key]
+  rate_limit: [rate-limits.md#limits-by-plan, rate-limits.md#staying-under-the-limit]
+  quota: [quotas.md#when-the-quota-runs-out, quotas.md#quota-reset]
+  bad_request: [filters.md#available-filters, filters.md#date-format, filters.md#country-and-industry-codes, paging.md#page-size]
+  plan_limit: [plans.md#plan-comparison, plans.md#changing-plan]
+  export_incomplete: [exports.md#export-records]
+  export_failed: [exports.md#export-records]
+  export_late: [exports.md#export-records]
+  link_expired: [exports.md#expired-links]
+  field_type: [companies.md#record-fields]
+  merged_id: [companies.md#merged-records]
+  api_differs: [data-freshness.md#web-app-and-api]
+  api_catching_up: [data-freshness.md#web-app-and-api]
+  outage: [service-status.md#server-errors, service-status.md#slow-responses]
+
+# How much doc text to send. Small docs are sent whole. For larger docs, the best matches are sent.
+doc_characters: 12000
+
+# How far back to read the logs, how many different filters to list for one endpoint, and what counts as an outage.
+log_days: 7
+filters_shown: 8
+outage_calls: 3
+outage_minutes: 30
+slow_ms: 10000
+
+# What the docs promise: how long an old ID works after a merge, and how long the API may take to follow the web app.
+merged_ids_work_days: 365
+api_delay_hours: 24

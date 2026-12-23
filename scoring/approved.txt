@@ -1,0 +1,4 @@
+# Tickets the owner has approved. Only these can be scored.
+T-001 to T-060
+T-061 to T-066
+T-067 to T-078

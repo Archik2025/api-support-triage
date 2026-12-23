@@ -1,0 +1,438 @@
+[
+  {
+    "account_id": "acc_1001",
+    "company": "Tarnholt Freight",
+    "plan": "growth",
+    "monthly_quota": 100000,
+    "quota_used": 41870,
+    "usage_as_of": "2026-12-21T18:00:00Z",
+    "rate_limit_per_minute": 300,
+    "enabled_features": [
+      "companies",
+      "financials",
+      "officers",
+      "change_history"
+    ],
+    "keys": [
+      {
+        "key_id": "key_2001",
+        "masked": "lf_live_****489d",
+        "status": "expired",
+        "created_at": "2025-12-08",
+        "expires_at": "2026-12-08"
+      }
+    ],
+    "account_manager": "R. Okonvale",
+    "contacts": [
+      "tarnholtfreight.example"
+    ]
+  },
+  {
+    "account_id": "acc_1002",
+    "company": "Quenlow Systems",
+    "plan": "starter",
+    "monthly_quota": 10000,
+    "quota_used": 2140,
+    "usage_as_of": "2026-12-21T18:00:00Z",
+    "rate_limit_per_minute": 60,
+    "enabled_features": [
+      "companies"
+    ],
+    "keys": [
+      {
+        "key_id": "key_2002",
+        "masked": "lf_live_****7f96",
+        "status": "active",
+        "created_at": "2026-05-19",
+        "expires_at": "2027-05-19"
+      }
+    ],
+    "account_manager": "T. Lindqvar",
+    "contacts": [
+      "quenlowsystems.example"
+    ]
+  },
+  {
+    "account_id": "acc_1003",
+    "company": "Ostrave Trade Desk",
+    "plan": "starter",
+    "monthly_quota": 10000,
+    "quota_used": 10000,
+    "usage_as_of": "2026-12-21T18:00:00Z",
+    "rate_limit_per_minute": 60,
+    "enabled_features": [
+      "companies"
+    ],
+    "keys": [
+      {
+        "key_id": "key_2003",
+        "masked": "lf_live_****4c3b",
+        "status": "active",
+        "created_at": "2026-08-02",
+        "expires_at": "2027-08-02"
+      }
+    ],
+    "account_manager": "M. Asterley",
+    "contacts": [
+      "ostravetradedesk.example"
+    ]
+  },
+  {
+    "account_id": "acc_1004",
+    "company": "Pellmere Insight",
+    "plan": "growth",
+    "monthly_quota": 100000,
+    "quota_used": 18322,
+    "usage_as_of": "2026-12-21T18:00:00Z",
+    "rate_limit_per_minute": 300,
+    "enabled_features": [
+      "companies",
+      "financials",
+      "officers",
+      "change_history"
+    ],
+    "keys": [
+      {
+        "key_id": "key_2004",
+        "masked": "lf_live_****779c",
+        "status": "active",
+        "created_at": "2026-03-27",
+        "expires_at": "2027-03-27"
+      }
+    ],
+    "account_manager": "R. Okonvale",
+    "contacts": [
+      "pellmereinsight.example"
+    ]
+  },
+  {
+    "account_id": "acc_1005",
+    "company": "Brindlewick Leads",
+    "plan": "starter",
+    "monthly_quota": 10000,
+    "quota_used": 963,
+    "usage_as_of": "2026-12-21T18:00:00Z",
+    "rate_limit_per_minute": 60,
+    "enabled_features": [
+      "companies"
+    ],
+    "keys": [
+      {
+        "key_id": "key_2005",
+        "masked": "lf_live_****62e5",
+        "status": "active",
+        "created_at": "2026-11-24",
+        "expires_at": "2027-11-24"
+      }
+    ],
+    "account_manager": "T. Lindqvar",
+    "contacts": [
+      "brindlewickleads.example"
+    ]
+  },
+  {
+    "account_id": "acc_1006",
+    "company": "Hollin & Varr Advisory",
+    "plan": "starter",
+    "monthly_quota": 10000,
+    "quota_used": 1408,
+    "usage_as_of": "2026-12-21T18:00:00Z",
+    "rate_limit_per_minute": 60,
+    "enabled_features": [
+      "companies"
+    ],
+    "keys": [
+      {
+        "key_id": "key_2006",
+        "masked": "lf_live_****5487",
+        "status": "active",
+        "created_at": "2026-10-06",
+        "expires_at": "2027-10-06"
+      },
+      {
+        "key_id": "key_2101",
+        "masked": "lf_live_****7c1e",
+        "status": "active",
+        "created_at": "2026-12-10",
+        "expires_at": "2027-12-10"
+      }
+    ],
+    "account_manager": "M. Asterley",
+    "contacts": [
+      "hollinvarradvisory.example"
+    ]
+  },
+  {
+    "account_id": "acc_1007",
+    "company": "Castrel Risk",
+    "plan": "growth",
+    "monthly_quota": 100000,
+    "quota_used": 27515,
+    "usage_as_of": "2026-12-21T18:00:00Z",
+    "rate_limit_per_minute": 300,
+    "enabled_features": [
+      "companies",
+      "financials",
+      "officers",
+      "change_history"
+    ],
+    "keys": [
+      {
+        "key_id": "key_2007",
+        "masked": "lf_live_****229b",
+        "status": "active",
+        "created_at": "2026-02-11",
+        "expires_at": "2027-02-11"
+      }
+    ],
+    "account_manager": "R. Okonvale",
+    "contacts": [
+      "castrelrisk.example"
+    ]
+  },
+  {
+    "account_id": "acc_1008",
+    "company": "Nembrook Payments",
+    "plan": "scale",
+    "monthly_quota": 1000000,
+    "quota_used": 388204,
+    "usage_as_of": "2026-12-21T18:00:00Z",
+    "rate_limit_per_minute": 1200,
+    "enabled_features": [
+      "companies",
+      "financials",
+      "officers",
+      "change_history",
+      "exports"
+    ],
+    "keys": [
+      {
+        "key_id": "key_2008",
+        "masked": "lf_live_****2ba4",
+        "status": "active",
+        "created_at": "2026-06-30",
+        "expires_at": "2027-06-30"
+      }
+    ],
+    "account_manager": "T. Lindqvar",
+    "contacts": [
+      "nembrookpayments.example"
+    ]
+  },
+  {
+    "account_id": "acc_1009",
+    "company": "Fennimar CRM",
+    "plan": "growth",
+    "monthly_quota": 100000,
+    "quota_used": 63097,
+    "usage_as_of": "2026-12-21T18:00:00Z",
+    "rate_limit_per_minute": 300,
+    "enabled_features": [
+      "companies",
+      "financials",
+      "officers",
+      "change_history"
+    ],
+    "keys": [
+      {
+        "key_id": "key_2009",
+        "masked": "lf_live_****758b",
+        "status": "active",
+        "created_at": "2026-04-15",
+        "expires_at": "2027-04-15"
+      },
+      {
+        "key_id": "key_2102",
+        "masked": "lf_live_****b04d",
+        "status": "expired",
+        "created_at": "2025-12-15",
+        "expires_at": "2026-12-15"
+      }
+    ],
+    "account_manager": "M. Asterley",
+    "contacts": [
+      "fennimarcrm.example"
+    ]
+  },
+  {
+    "account_id": "acc_1010",
+    "company": "Dovermoss Studio",
+    "plan": "starter",
+    "monthly_quota": 10000,
+    "quota_used": 512,
+    "usage_as_of": "2026-12-21T18:00:00Z",
+    "rate_limit_per_minute": 60,
+    "enabled_features": [
+      "companies"
+    ],
+    "keys": [
+      {
+        "key_id": "key_2010",
+        "masked": "lf_live_****47d6",
+        "status": "active",
+        "created_at": "2026-09-21",
+        "expires_at": "2027-09-21"
+      }
+    ],
+    "account_manager": "R. Okonvale",
+    "contacts": [
+      "dovermossstudio.example"
+    ]
+  },
+  {
+    "account_id": "acc_1011",
+    "company": "Wexcombe Energy Data",
+    "plan": "scale",
+    "monthly_quota": 1000000,
+    "quota_used": 512660,
+    "usage_as_of": "2026-12-21T18:00:00Z",
+    "rate_limit_per_minute": 1200,
+    "enabled_features": [
+      "companies",
+      "financials",
+      "officers",
+      "change_history",
+      "exports"
+    ],
+    "keys": [
+      {
+        "key_id": "key_2011",
+        "masked": "lf_live_****a500",
+        "status": "active",
+        "created_at": "2026-01-29",
+        "expires_at": "2027-01-29"
+      }
+    ],
+    "account_manager": "T. Lindqvar",
+    "contacts": [
+      "wexcombeenergydata.example"
+    ]
+  },
+  {
+    "account_id": "acc_1012",
+    "company": "Ilverton Health Ops",
+    "plan": "growth",
+    "monthly_quota": 100000,
+    "quota_used": 100000,
+    "usage_as_of": "2026-12-21T18:00:00Z",
+    "rate_limit_per_minute": 300,
+    "enabled_features": [
+      "companies",
+      "financials",
+      "officers",
+      "change_history"
+    ],
+    "keys": [
+      {
+        "key_id": "key_2012",
+        "masked": "lf_live_****1393",
+        "status": "active",
+        "created_at": "2026-07-08",
+        "expires_at": "2027-07-08"
+      },
+      {
+        "key_id": "key_2104",
+        "masked": "lf_live_****e9a3",
+        "status": "active",
+        "created_at": "2026-12-20",
+        "expires_at": "2027-12-20"
+      },
+      {
+        "key_id": "key_2105",
+        "masked": "lf_live_****1f68",
+        "status": "active",
+        "created_at": "2026-12-20",
+        "expires_at": "2027-12-20"
+      }
+    ],
+    "account_manager": "M. Asterley",
+    "contacts": [
+      "ilvertonhealthops.example"
+    ]
+  },
+  {
+    "account_id": "acc_1013",
+    "company": "Marrowby Retail Lab",
+    "plan": "starter",
+    "monthly_quota": 10000,
+    "quota_used": 4275,
+    "usage_as_of": "2026-12-21T18:00:00Z",
+    "rate_limit_per_minute": 60,
+    "enabled_features": [
+      "companies"
+    ],
+    "keys": [
+      {
+        "key_id": "key_2013",
+        "masked": "lf_live_****e880",
+        "status": "active",
+        "created_at": "2026-05-02",
+        "expires_at": "2027-05-02"
+      }
+    ],
+    "account_manager": "R. Okonvale",
+    "contacts": [
+      "marrowbyretaillab.example"
+    ]
+  },
+  {
+    "account_id": "acc_1014",
+    "company": "Sorrelgate Capital",
+    "plan": "growth",
+    "monthly_quota": 100000,
+    "quota_used": 72449,
+    "usage_as_of": "2026-12-21T18:00:00Z",
+    "rate_limit_per_minute": 300,
+    "enabled_features": [
+      "companies",
+      "financials",
+      "officers",
+      "change_history"
+    ],
+    "keys": [
+      {
+        "key_id": "key_2014",
+        "masked": "lf_live_****5993",
+        "status": "active",
+        "created_at": "2026-08-25",
+        "expires_at": "2027-08-25"
+      },
+      {
+        "key_id": "key_2103",
+        "masked": "lf_live_****52ea",
+        "status": "expired",
+        "created_at": "2025-12-17",
+        "expires_at": "2026-12-17"
+      }
+    ],
+    "account_manager": "T. Lindqvar",
+    "contacts": [
+      "sorrelgatecapital.example"
+    ]
+  },
+  {
+    "account_id": "acc_1015",
+    "company": "Uldane Mapping",
+    "plan": "starter",
+    "monthly_quota": 10000,
+    "quota_used": 10000,
+    "usage_as_of": "2026-12-21T18:00:00Z",
+    "rate_limit_per_minute": 60,
+    "enabled_features": [
+      "companies"
+    ],
+    "keys": [
+      {
+        "key_id": "key_2015",
+        "masked": "lf_live_****3183",
+        "status": "active",
+        "created_at": "2026-11-30",
+        "expires_at": "2027-11-30"
+      }
+    ],
+    "account_manager": "M. Asterley",
+    "contacts": [
+      "uldanemapping.example"
+    ]
+  }
+]

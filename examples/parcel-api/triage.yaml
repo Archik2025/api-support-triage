@@ -1,0 +1,34 @@
+spec: spec.yaml
+docs: handbook
+
+accounts:
+  file: customers.csv
+  columns: {account_id: Customer No, company: Customer, plan: Tier, monthly_quota: Included calls, quota_used: Calls this month, rate_limit_per_minute: Per minute, enabled_features: Add-ons}
+keys:
+  file: keys.csv
+  columns: {account_id: Customer No, key_id: Key, expires_at: Valid until}
+logs:
+  file: requests.csv
+  columns: {time: ts, account_id: cust, method: verb, path: url, status: http, request_id: trace, error_code: err, latency_s: secs}
+  error_codes: {TOKEN_OLD: expired_key, SLOW_DOWN: rate_limited, NO_CALLS_LEFT: quota_exceeded, BAD_FIELD: invalid_parameter, 403: plan_feature_required}
+tickets:
+  file: tickets.csv
+  columns: {id: Case, account_id: Customer No, subject: Title, body: Text, created_at: Opened}
+
+exports:
+  file: report-files.csv
+  columns: {export_id: File No, account_id: Customer No, state: Status, requested_at: Ordered, ready_at: Finished, rows_expected: Lines due, rows_written: Lines in file}
+  states: {DONE: ready, IN PROGRESS: running, BROKEN: failed}
+platform:
+  file: portal-compare.csv
+  columns: {account_id: Customer No, record_id: Parcel, field: Item, platform_value: Portal, api_value: API, platform_changed_at: Portal changed, api_checked_at: Checked}
+
+features:
+  webhooks: [/webhooks]
+failure_docs:
+  auth: [access.md#tokens-run-out]
+settings:
+  page_parameter: cursor
+  first_page: ""
+  not_filters: [limit]
+  api_delay_hours: 2

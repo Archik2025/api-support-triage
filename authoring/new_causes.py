@@ -1,0 +1,142 @@
+"""Tickets T-061 to T-078, for delivery, contract mismatch and API behind platform, with the records that prove them.
+
+T-073 to T-078 are holdout. The calls get request IDs after all the others, so older IDs do not move.
+"""
+from authoring.more_tickets import T, calls
+
+ANY = "*"  # A fact about shared company data, which any customer may see.
+EXPORT = {"due_at": None, "ready_at": None, "rows_expected": None, "rows_written": None, "link_expires_at": None, "last_download_at": None, "last_download_status": None}
+
+EXPORTS = [
+    {**EXPORT, "export_id": "ex_4107", "account_id": "acc_1011", "state": "ready", "requested_at": "2026-12-14T16:55:00Z", "due_at": "2026-12-14T22:55:00Z", "ready_at": "2026-12-14T17:20:00Z",
+     "rows_expected": 48210, "rows_written": 31904, "link_expires_at": "2026-12-15T17:20:00Z", "last_download_at": "2026-12-14T17:40:00Z", "last_download_status": 200},
+    {**EXPORT, "export_id": "ex_4092", "account_id": "acc_1008", "state": "ready", "requested_at": "2026-12-11T17:30:00Z", "due_at": "2026-12-11T23:30:00Z", "ready_at": "2026-12-11T18:02:00Z",
+     "rows_expected": 9640, "rows_written": 9640, "link_expires_at": "2026-12-12T18:02:00Z", "last_download_at": "2026-12-14T07:00:00Z", "last_download_status": 410},
+    {**EXPORT, "export_id": "ex_4125", "account_id": "acc_1011", "state": "running", "requested_at": "2026-12-17T06:05:00Z", "due_at": "2026-12-17T12:05:00Z", "rows_expected": 61540},
+    {**EXPORT, "export_id": "ex_4131", "account_id": "acc_1008", "state": "failed", "requested_at": "2026-12-18T09:10:00Z", "due_at": "2026-12-18T15:10:00Z", "rows_expected": 18075},
+    {**EXPORT, "export_id": "ex_4119", "account_id": "acc_1011", "state": "ready", "requested_at": "2026-12-16T10:00:00Z", "due_at": "2026-12-16T16:00:00Z", "ready_at": "2026-12-16T10:25:00Z",
+     "rows_expected": 5210, "rows_written": 5210, "link_expires_at": "2026-12-17T10:25:00Z", "last_download_at": "2026-12-19T09:15:00Z", "last_download_status": 410},
+    {**EXPORT, "export_id": "ex_4150", "account_id": "acc_1008", "state": "ready", "requested_at": "2026-12-20T15:00:00Z", "due_at": "2026-12-20T21:00:00Z", "ready_at": "2026-12-20T15:12:00Z",
+     "rows_expected": 7315, "rows_written": 7120, "link_expires_at": "2026-12-21T15:12:00Z", "last_download_at": "2026-12-20T15:30:00Z", "last_download_status": 200},
+]
+FIELD_TYPES = [
+    {"ref": "shape_301", "account_id": "acc_1009", "method": "GET", "path": "/companies/{company_id}", "field": "employee_count", "type": "integer",
+     "first_seen": "2026-12-01T00:00:00Z", "last_seen": "2026-12-15T05:59:00Z"},
+    {"ref": "shape_302", "account_id": "acc_1009", "method": "GET", "path": "/companies/{company_id}", "field": "employee_count", "type": "string",
+     "first_seen": "2026-12-15T06:00:00Z", "last_seen": None},
+    {"ref": "shape_303", "account_id": "acc_1013", "method": "GET", "path": "/companies/{company_id}", "field": "industry", "type": "absent",
+     "first_seen": "2026-12-18T05:00:00Z", "last_seen": None},
+    {"ref": "shape_304", "account_id": "acc_1002", "method": "GET", "path": "/companies/{company_id}", "field": "founded_on", "type": "integer",
+     "first_seen": "2026-12-20T04:30:00Z", "last_seen": None},
+]
+MERGED_IDS = [{"old_id": "co_64107", "new_id": "co_64388", "merged_at": "2026-12-12T02:15:00Z", "account_id": ANY},
+              {"old_id": "co_33102", "new_id": "co_73950", "merged_at": "2026-12-16T02:15:00Z", "account_id": ANY},
+              {"old_id": "co_26954", "new_id": "co_26960", "merged_at": "2026-12-19T02:15:00Z", "account_id": ANY}]
+PLATFORM = [
+    {"ref": "cmp_501", "account_id": ANY, "record_id": "co_90258", "field": "financials.2025", "platform_value": "published", "api_value": None,
+     "platform_changed_at": "2026-12-09T11:30:00Z", "api_checked_at": "2026-12-16T14:52:00Z"},
+    {"ref": "cmp_502", "account_id": ANY, "record_id": "co_47315", "field": "employee_count", "platform_value": "340", "api_value": "212",
+     "platform_changed_at": "2026-12-17T09:10:00Z", "api_checked_at": "2026-12-17T13:58:00Z"},
+    {"ref": "cmp_503", "account_id": ANY, "record_id": "co_81147", "field": "whole record", "platform_value": "present", "api_value": None,
+     "platform_changed_at": "2026-12-15T10:40:00Z", "api_checked_at": "2026-12-19T10:35:00Z"},
+    {"ref": "cmp_504", "account_id": ANY, "record_id": "co_50466", "field": "industry", "platform_value": "energy", "api_value": "retail",
+     "platform_changed_at": "2026-12-18T08:20:00Z", "api_checked_at": "2026-12-18T16:30:00Z"},
+    {"ref": "cmp_505", "account_id": ANY, "record_id": "co_15733", "field": "name", "platform_value": "Quilverne Marine", "api_value": "Quilverne Boats",
+     "platform_changed_at": "2026-12-17T13:00:00Z", "api_checked_at": "2026-12-20T09:20:00Z"},
+    {"ref": "cmp_506", "account_id": ANY, "record_id": "co_62290", "field": "number of locations", "platform_value": "3", "api_value": "2",
+     "platform_changed_at": "2026-12-21T07:30:00Z", "api_checked_at": "2026-12-21T12:55:00Z"},
+]
+
+
+def N(number, account, detail, to, created, subject, body, scenario, logs, docs, records=(), tags=()):
+    """`detail` is the exact failure. `to` is the team that must act, or None for a reply."""
+    return {**T(number, account, detail, created, subject, body, scenario, logs, docs, tags), "split": "holdout" if number > 72 else "dev", "to": to, "records": list(records)}
+
+
+NEW = [
+    N(61, "acc_1011", "export_incomplete", "engineering", "2026-12-15T08:35:00", "Export smaller than last week",
+      "Morning,\n\nThis week's export loaded with no errors, but we ended up with far fewer companies than last Tuesday. Same filters. I assumed our loader was dropping rows and spent yesterday evening on it, and found nothing.\n\nDid the filters change on your side?\n\nRhona",
+      "The export says it is ready, but 16,306 of 48,210 rows were never written. The customer's loader and filters are fine.",
+      calls(14, "16:55", 1, 0, "/exports", {"country": "DE"}, 202, method="POST", key=False) + calls(14, "17:25", 1, 0, "/exports/ex_4107", key=False),
+      ["exports.md#export-records"], ["ex_4107"], ["wrong_blame"]),
+    N(62, "acc_1008", "link_expired", None, "2026-12-14T07:25:00", "weekend file never came",
+      "The file we ordered on Friday is not there. Our job picks it up Monday at 7 and it got an error. Is your export service down? Finance is waiting for this.",
+      "The file was complete and on time. The customer collected it on Monday, after the 24-hour link had ended.",
+      calls(11, "17:30", 1, 0, "/exports", {"country": "NL"}, 202, method="POST", key=False) + calls(11, "18:05", 1, 0, "/exports/ex_4092", key=False),
+      ["exports.md#expired-links", "exports.md#checking-an-export"], ["ex_4092"], ["wrong_blame"]),
+    N(63, "acc_1009", "field_type", "engineering", "2026-12-16T10:10:00", "Headcount has gone blank everywhere",
+      "Hello,\n\nSince yesterday every company we sync shows an empty headcount. Has the data been removed? Our users sort by that field, so they noticed at once.\n\nWe have not touched the integration this month.\n\nMateus",
+      "The API now sends employee_count as text. The docs and the spec promise an integer, so the customer's import drops it.",
+      calls(14, "09:00", 2, 300, "/companies/co_28814", key=False) + calls(15, "09:00", 6, 300, "/companies/co_28814", key=False) + calls(16, "09:00", 6, 300, "/companies/co_51930", key=False),
+      ["companies.md#record-fields"], ["shape_302"], ["wrong_blame"]),
+    N(64, "acc_1007", "merged_id", "engineering", "2026-12-14T13:40:00", "co_64107 deleted?",
+      "co_64107 was in our portfolio run on Friday. Today it returns 404. The company is still trading, so I don't see why it would be taken out.\n\nWe store your IDs as our main reference. If they can vanish, we need to know.\n\nAnneke de Wolde",
+      "The record was merged into co_64388. The docs promise that an old ID works for 12 months, but the API returns 404.",
+      calls(11, "14:00", 1, 0, "/companies/co_64107", key=False) + calls(14, "13:05", 3, 480, "/companies/co_64107", None, 404, "not_found"),
+      ["companies.md#merged-records"]),
+    N(65, "acc_1014", "api_differs", "engineering", "2026-12-16T15:05:00", "2025 accounts for co_90258",
+      "Hi team,\n\nI can see the 2025 accounts for co_90258 when I open the company in the web app. The financials endpoint stops at 2024. Your docs say a year is left out when nothing was published, but it clearly was.\n\nWhich one should we trust?\n\nTobiah Renn-Castell",
+      "The web app got the 2025 accounts seven days ago. The docs say the API follows within 24 hours, and it has not.",
+      calls(16, "14:40", 3, 360, "/companies/co_90258/financials", key=False), ["data-freshness.md#web-app-and-api"], ["cmp_501"]),
+    N(66, "acc_1004", "api_catching_up", None, "2026-12-17T14:05:00", "App says 340, API says 212",
+      "Quick one. co_47315 has 340 employees in the app and 212 from the API. I pulled both a few minutes ago. Is the API reading from an old copy? We are about to publish a table with this in it.\n\nPellmere Insight",
+      "The web app changed under five hours earlier. The docs allow 24 hours, so nothing is broken yet.",
+      calls(17, "13:50", 2, 480, "/companies/co_47315", key=False), ["data-freshness.md#web-app-and-api"], ["cmp_502"]),
+    # ---- the second set
+    N(67, "acc_1011", "export_late", "engineering", "2026-12-17T15:30:00", "Did I order this file correctly?",
+      "Hi,\n\nI asked for our full energy list just after six this morning and it still says running. Last month the same thing took about twenty minutes. Did I pick the wrong options? I can order it again, but I don't want to end up with two.\n\nThanks,\nRhona",
+      "The export should have been ready by 12:05 and is still running at 15:30. The customer thinks they ordered it wrongly.",
+      calls(17, "06:05", 1, 0, "/exports", {"industry": "energy"}, 202, method="POST", key=False) + calls(17, "09:00", 4, 5400, "/exports/ex_4125", key=False),
+      ["exports.md#export-records"], ["ex_4125"], ["wrong_blame"]),
+    N(68, "acc_1008", "export_failed", "engineering", "2026-12-18T11:40:00", "ex_4131",
+      "Script polled ex_4131 for two hours then gave up. Is there a time limit on our side we should raise?",
+      "The export failed on Larkfield's side. A longer wait in the customer's script would not help.",
+      calls(18, "09:10", 1, 0, "/exports", {"country": "BE", "industry": "retail"}, 202, method="POST", key=False) + calls(18, "09:15", 13, 600, "/exports/ex_4131", key=False),
+      ["exports.md#export-records", "exports.md#checking-an-export"], ["ex_4131"], ["wrong_blame"]),
+    N(69, "acc_1013", "field_type", "engineering", "2026-12-18T12:20:00", "Tool crashes on every company",
+      "Hello,\n\nOur stock tool has been crashing since this morning. The log says KeyError: 'industry' for each company it opens. Name and country still come through. Has something been taken off our access?\n\nLotte",
+      "The API stopped sending the industry field. The docs promise that every field is always sent. Access is fine.",
+      calls(17, "09:00", 2, 300, "/companies/co_45518", key=False) + calls(18, "08:10", 7, 420, "/companies/co_45518", key=False) + calls(18, "09:05", 5, 420, "/companies/co_39027", key=False),
+      ["companies.md#record-fields"], ["shape_303"], ["wrong_blame"]),
+    N(70, "acc_1005", "merged_id", "engineering", "2026-12-19T10:15:00", "Same company, two numbers?",
+      "Hello,\n\nWe saved co_33102 as a lead last month. Now the API says it does not exist, but when I look for the company by name it comes up as co_73950. Do you have it in there twice? We have a few thousand saved numbers, so I would like to know if this can happen to the others.\n\nKind regards,\nSaoirse",
+      "The two records were merged. The old ID should still work for 12 months, but returns 404. The customer suspects a duplicate.",
+      calls(19, "09:40", 3, 200, "/companies/co_33102", None, 404, "not_found") + calls(19, "09:55", 1, 0, "/companies/co_73950", key=False),
+      ["companies.md#merged-records"], (), ["wrong_blame"]),
+    N(71, "acc_1006", "api_differs", "engineering", "2026-12-19T11:00:00", "co_81147 not found",
+      "Good morning. co_81147 opens perfectly well when I am logged in to your site. The API tells me there is no such company. I have checked the number twice. Kindly add it.\n\nD. Varr",
+      "The record has been in the web app for four days. The API should have it within 24 hours, and still returns 404.",
+      calls(19, "10:30", 3, 240, "/companies/co_81147", None, 404, "not_found", key=False), ["data-freshness.md#web-app-and-api"], ["cmp_503"]),
+    N(72, "acc_1002", "api_catching_up", None, "2026-12-18T16:45:00", "correction didn't go through",
+      "hey, we reported co_50466 as the wrong sector last week and got a mail this morning that it's done. it does say energy on the site now, but our calls still return retail. was it only half fixed?\n\nPriya, Quenlow",
+      "The web app was corrected about eight hours earlier. The docs allow 24 hours for the API, so nothing is broken yet.",
+      calls(18, "16:20", 3, 300, "/companies/co_50466", key=False), ["data-freshness.md#web-app-and-api"], ["cmp_504"], ["wrong_blame"]),
+    # ---- holdout
+    N(73, "acc_1011", "link_expired", None, "2026-12-19T09:40:00", "Our auditor can't open the file",
+      "Hi there,\n\nOn Wednesday I passed the download address for our company file to our auditor. It worked for me then. She tried it this morning and only gets an error page. Does she need her own login with you?\n\nRhona",
+      "The link ended 24 hours after the file was ready. The auditor tried it two days later. A login would not help.",
+      calls(16, "10:00", 1, 0, "/exports", {"industry": "energy", "country": "NO"}, 202, method="POST", key=False) + calls(16, "10:27", 1, 0, "/exports/ex_4119", key=False),
+      ["exports.md#expired-links", "exports.md#checking-an-export"], ["ex_4119"], ["wrong_blame"]),
+    N(74, "acc_1008", "export_incomplete", "engineering", "2026-12-21T09:20:00", "co_40417 left out",
+      "co_40417 is not in the file we collected yesterday. A direct lookup returns it without trouble and it fits the filters. Please check what is wrong with this record.",
+      "The file holds 7,120 of 7,315 rows, so 195 are missing. The record itself is fine.",
+      calls(20, "15:00", 1, 0, "/exports", {"country": "AT"}, 202, method="POST", key=False) + calls(20, "15:14", 1, 0, "/exports/ex_4150", key=False) + calls(21, "09:02", 2, 120, "/companies/co_40417", key=False),
+      ["exports.md#export-records"], ["ex_4150"], ["wrong_blame"]),
+    N(75, "acc_1002", "field_type", "engineering", "2026-12-20T13:30:00", "founding dates are nonsense",
+      "morning import put 1262304000 as the founding date of a bakery. all the others look like that too. can someone clean up your records please, it was fine yesterday\n\nPriya",
+      "The API now sends founded_on as a number. The docs promise a date. The records themselves are right.",
+      calls(19, "10:00", 2, 240, "/companies/co_61873", key=False) + calls(20, "09:15", 9, 180, "/companies/co_61873", key=False),
+      ["companies.md#record-fields"], ["shape_304"], ["wrong_blame"]),
+    N(76, "acc_1006", "merged_id", "engineering", "2026-12-21T10:50:00", "Client record gone",
+      "Good morning. One of our clients, co_26954, took a new name this month and we wrote to you about it. Since the weekend the record cannot be opened at all. I trust nobody has removed it by mistake?\n\nD. Varr",
+      "The record was merged into co_26960. The old ID should still work for 12 months, but returns 404.",
+      calls(21, "10:15", 4, 300, "/companies/co_26954", None, 404, "not_found"), ["companies.md#merged-records"], (), ["wrong_blame"]),
+    N(77, "acc_1009", "api_differs", "engineering", "2026-12-20T09:45:00", "Old name keeps coming back",
+      "Hi, a user noticed that co_15733 has a new name on your site, but in our CRM it goes back to the previous one after each refresh. I have emptied our cache twice. Is there a setting in our code I should look at?\n\nMateus",
+      "The web app got the new name almost three days earlier. The API still returns the old one. The customer's cache is not the problem.",
+      calls(20, "09:00", 4, 300, "/companies/co_15733", key=False), ["data-freshness.md#web-app-and-api"], ["cmp_505"], ["wrong_blame"]),
+    N(78, "acc_1007", "api_catching_up", None, "2026-12-21T13:10:00", "Third address for co_62290",
+      "Hello,\n\nYour site lists three addresses for co_62290. The locations call gives me two. Our risk report goes out tomorrow afternoon and needs all of them. Is one of them restricted in the API?\n\nAnneke de Wolde",
+      "The third address was added to the web app under six hours earlier. The docs allow 24 hours, so nothing is broken yet.",
+      calls(21, "12:40", 3, 300, "/companies/co_62290/locations", key=False), ["data-freshness.md#web-app-and-api"], ["cmp_506"], ["wrong_blame"]),
+]

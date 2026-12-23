@@ -1,0 +1,8 @@
+Case,Customer No,Title,Text,Opened
+881,W-4401,Some parcels come back empty,"When our morning job runs, the last few parcels have no data.
+The first ones are fine.",2026-11-03 09:20
+882,W-4402,Nothing loads,Your API stopped for us today.,2026-11-03 10:00
+883,W-4403,Only 50 delivered parcels,We sent far more than that last month. Where are the others?,2026-11-03 08:30
+884,W-4403,Refused since this morning,Same code as yesterday.,2026-11-03 10:30
+885,W-4403,P8123 state,The portal says delivered. Your API still says moving.,2026-11-03 08:40
+886,W-4401,October file is short,Around half of our parcels are in it.,2026-11-03 09:25

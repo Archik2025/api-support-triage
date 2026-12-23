@@ -1,0 +1,42 @@
+[
+  {
+    "ref": "shape_301",
+    "account_id": "acc_1009",
+    "method": "GET",
+    "path": "/companies/{company_id}",
+    "field": "employee_count",
+    "type": "integer",
+    "first_seen": "2026-12-01T00:00:00Z",
+    "last_seen": "2026-12-15T05:59:00Z"
+  },
+  {
+    "ref": "shape_302",
+    "account_id": "acc_1009",
+    "method": "GET",
+    "path": "/companies/{company_id}",
+    "field": "employee_count",
+    "type": "string",
+    "first_seen": "2026-12-15T06:00:00Z",
+    "last_seen": null
+  },
+  {
+    "ref": "shape_303",
+    "account_id": "acc_1013",
+    "method": "GET",
+    "path": "/companies/{company_id}",
+    "field": "industry",
+    "type": "absent",
+    "first_seen": "2026-12-18T05:00:00Z",
+    "last_seen": null
+  },
+  {
+    "ref": "shape_304",
+    "account_id": "acc_1002",
+    "method": "GET",
+    "path": "/companies/{company_id}",
+    "field": "founded_on",
+    "type": "integer",
+    "first_seen": "2026-12-20T04:30:00Z",
+    "last_seen": null
+  }
+]
