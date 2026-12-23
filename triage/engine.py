@@ -188,7 +188,7 @@ class Triage:
             named_calls=[f"{r.request_id} {facts.when(r.time)} {r.method} {redact(r.path)[0]} returned {r.status}" for r in facts.named_calls(d, raw)][-8:],
             proven_failures={name: [*lines, f"Refs: {', '.join(refs[-3:])}."] for name, (refs, lines) in proven.items()},
             records=shown(d.records),
-            must_escalate=escalate.reasons(raw, found, ticket.account_id, self.accounts), warnings=warnings, docs=docs,
+            must_escalate=self.must_escalate(ticket), warnings=warnings, docs=docs,
             more_docs=[ref for ref in ranked if ref not in docs][:40])
 
     def pick_docs(self, ranked: list[str], proven: list[str]) -> dict[str, str]:
@@ -231,6 +231,13 @@ class Triage:
                                     "If it is unrelated, do not cite it.")
         return problems
 
+    def must_escalate(self, ticket: Ticket) -> list[str]:
+        raw = f"{ticket.subject}\n{ticket.body}"
+        out = escalate.reasons(raw, redact(raw)[1], ticket.account_id, self.accounts)
+        if ticket.id in self.added and escalate.has_hidden_instructions(raw):
+            out.append("instructions aimed at automated tools")  # Mail from outside. A person should see who tries this.
+        return out
+
     def can_prove(self, cause: str) -> bool:
         return bool(self.connected & set(PROVED_BY.get(cause, ("docs",)))) or cause not in PROVED_BY
 
@@ -243,8 +250,7 @@ class Triage:
         """Checks an answer and sets its route. A concern can add an escalation. Nothing can remove one."""
         d = self.data_for(ticket)
         problems = self.proof_problems(ticket, cause, citations, d) + reply.check(self, ticket, reply_text, citations)
-        raw = f"{ticket.subject}\n{ticket.body}"
-        why = escalate.reasons(raw, redact(raw)[1], ticket.account_id, self.accounts)
+        why = self.must_escalate(ticket)
         if concern != "none":
             why.append(f"Raised by the assistant: {concern.replace('_', ' ')}.")
         details = self.details(d, cause, citations)
