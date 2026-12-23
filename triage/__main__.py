@@ -34,6 +34,7 @@ def main() -> int:
     run.add_argument("--ticket", help="such as T-005")
     run.add_argument("--json", action="store_true")
     serve = commands.add_parser("serve", help="connect to an assistant such as Claude")
+    serve.add_argument("--home", type=Path, help="a folder that the assistant fills in with you, through its setup tools")
     for command in (checker, run, serve):
         command.add_argument("--data", type=Path, default=os.environ.get("TRIAGE_DATA"), help="the folder that holds your triage.yaml")
     args = parser.parse_args()
@@ -47,6 +48,10 @@ def main() -> int:
             print(f"FIX  {e}", file=sys.stderr)
             return 1
         print("\n".join(f"-    {n}" for n in own.check(args.folder.expanduser())[1]))
+        return 0
+    if args.command == "serve" and args.home:
+        from triage import server
+        server.main_home(args.home.expanduser())
         return 0
     root = Path(args.data).expanduser() if args.data else data.DATA
     if args.data and not (root / own.SETTINGS).exists():

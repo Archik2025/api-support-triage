@@ -168,6 +168,8 @@ class Triage:
             warnings.append("The sender does not match any account, so no account or calls are shown. Ask who they are if it matters.")
         if not d.logs and "logs" in self.connected and d.account:
             warnings.append(f"There are no calls from this account in the {self.config['log_days']} days before the ticket.")
+        if self._logs and ticket.created_at - self._logs[-1].time > timedelta(days=1):
+            warnings.append(f"The logs end at {facts.when(self._logs[-1].time)}, before this message. Newer calls are not shown, so they cannot be ruled out.")
         account = None
         if a := d.account:
             account = {"company": redact(a.company)[0], "plan": a.plan, "calls_per_minute_allowed": a.rate_limit_per_minute,
