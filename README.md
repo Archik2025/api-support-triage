@@ -52,7 +52,7 @@ Claude can guess a likely reason from the email. This makes it look at what that
 
 - The evidence is real, belongs to this customer, and fits the reason given.
 - The reply has no invented numbers, promises, passwords or other customers' names.
-- Legal threats, refunds, pasted keys and similar go to you, with no draft.
+- Legal threats, refunds, pasted keys, emails that try to give the assistant orders, and similar go to you, with no draft.
 - A bug report carries its proof and leaves out the customer's name.
 
 The checks are ordinary code. There is no model inside, and it needs no API key.
