@@ -4,9 +4,7 @@
 
 Answering an API support email usually means reading the message, opening the logs, finding that customer's calls, checking the docs, and then writing back. This does the digging for you:
 
-> **Customer:** Our nightly sync cannot fetch shipments any more. Is your API down?
->
-> **Draft waiting in Gmail:** Your calls send `limit=500`, but the most allowed is 100. Set it to 100 or less, and use `cursor` to get the rest.
+![A customer email next to the drafted reply](docs/images/1-reply-in-drafts.png)
 
 You read it and press send. **It never sends anything itself.**
 
@@ -37,12 +35,9 @@ No logs? It still works from the docs alone, and marks the answer as not proven.
 
 ## Use it
 
-Say **check my support emails**. You get something like this:
+Say **check my support emails**. This is what came out of the test inbox:
 
-> **6 emails: 4 replies ready, 1 bug for engineering, 1 needs you.**
-> - Alder Foods: sends `limit=500`, the most is 100. Proven by the logs. *Draft*
-> - Birch Travel: 9 server errors in a row, on our side. Proven by the logs. *Draft and bug report*
-> - Cedar Shop: mentions a lawyer. No draft, please read this one yourself.
+![Results for five support emails](docs/images/2-inbox-summary.png)
 
 It takes about 20 seconds for each email, and ten at most at a time. To use newer logs, save the export over the old file. It notices.
 
