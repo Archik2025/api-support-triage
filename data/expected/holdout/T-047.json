@@ -1,0 +1,34 @@
+{
+  "ticket_id": "T-047",
+  "scenario": "employees_min was sent as 50+. It must be a whole number.",
+  "cause": "request",
+  "detail": "bad_request",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [
+    "simple_english"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "filters.md#available-filters",
+        "filters.md#unknown-parameters",
+        "errors.md#error-codes"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_101724",
+        "req_101725",
+        "req_101726",
+        "req_101727"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

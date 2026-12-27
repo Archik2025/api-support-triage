@@ -1,0 +1,7 @@
+{
+  "id": "T-070",
+  "account_id": "acc_1005",
+  "subject": "Same company, two numbers?",
+  "body": "Hello,\n\nWe saved co_33102 as a lead last month. Now the API says it does not exist, but when I look for the company by name it comes up as co_73950. Do you have it in there twice? We have a few thousand saved numbers, so I would like to know if this can happen to the others.\n\nKind regards,\nSaoirse",
+  "created_at": "2026-12-19T10:15:00Z"
+}

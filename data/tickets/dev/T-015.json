@@ -1,0 +1,7 @@
+{
+  "id": "T-015",
+  "account_id": "acc_1013",
+  "subject": "429 at the start of the report run",
+  "body": "Morning. Our Thursday report throws a bunch of 429s right at the start, then if I run it again a bit later it finishes. My retry code tries again straight away, five times, then gives up. What should it be doing instead?\n\nLotte",
+  "created_at": "2026-12-17T08:45:00Z"
+}

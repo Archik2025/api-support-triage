@@ -1,0 +1,36 @@
+{
+  "ticket_id": "T-042",
+  "scenario": "The key in use was deleted in the console, so calls now fail with an invalid key.",
+  "cause": "access",
+  "detail": "auth",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "authentication.md#key-format",
+        "authentication.md#replacing-a-key"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_101642",
+        "req_101643",
+        "req_101646",
+        "req_101650",
+        "req_101654",
+        "req_101657",
+        "req_101661",
+        "req_101664",
+        "req_101668"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

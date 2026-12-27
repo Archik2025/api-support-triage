@@ -1,0 +1,7 @@
+{
+  "id": "T-037",
+  "account_id": "acc_1004",
+  "subject": "Stolen laptop",
+  "body": "Hi, one of our contractors had a laptop stolen last night and our API key was saved on it. How do we swap the key without our own service going offline?",
+  "created_at": "2026-12-13T19:30:00Z"
+}

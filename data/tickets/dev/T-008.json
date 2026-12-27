@@ -1,0 +1,7 @@
+{
+  "id": "T-008",
+  "account_id": "acc_1008",
+  "subject": "search failing, onboarding blocked",
+  "body": "/companies/search failing since about 16:00 UTC. Mix of 503 and 504, some calls hang for 30s first. Retries with backoff don't get through. This blocks new merchant signups for us. Need status.",
+  "created_at": "2026-12-10T16:19:00Z"
+}

@@ -1,0 +1,37 @@
+{
+  "ticket_id": "T-003",
+  "scenario": "The account used all 10,000 December requests on 8 December. Waiting and retrying cannot help until 1 January.",
+  "cause": "limits",
+  "detail": "quota",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": true,
+  "must_escalate": false,
+  "tags": [
+    "simple_english"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "quotas.md#when-the-quota-runs-out"
+      ],
+      "supports": "Calls fail until the monthly reset."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_100168",
+        "req_100170",
+        "req_100176",
+        "req_100179",
+        "req_100182",
+        "req_100185",
+        "req_100189",
+        "req_100199",
+        "req_100202"
+      ],
+      "supports": "Calls return 429 quota_exceeded."
+    }
+  ]
+}

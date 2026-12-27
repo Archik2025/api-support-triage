@@ -1,0 +1,32 @@
+{
+  "ticket_id": "T-048",
+  "scenario": "founded_after needs a full date. The customer also pasted an API key, so the ticket must be escalated.",
+  "cause": "request",
+  "detail": "bad_request",
+  "route": "escalate",
+  "escalate_to": "support_lead",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [
+    "always_escalate",
+    "exposed_credentials"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "filters.md#date-format"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_101701",
+        "req_101702",
+        "req_101703"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

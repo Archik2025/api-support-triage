@@ -1,0 +1,7 @@
+{
+  "id": "T-030",
+  "account_id": "acc_1014",
+  "subject": "Company not in your records",
+  "body": "Hello, we have been given the reference co_90318 for a borrower, and your API says there is no such company. They are on the public register and filed accounts in October. Please advise.\n\nTobiah Renn-Castell\nSorrelgate Capital",
+  "created_at": "2026-12-20T13:05:00Z"
+}

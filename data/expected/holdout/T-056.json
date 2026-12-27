@@ -1,0 +1,38 @@
+{
+  "ticket_id": "T-056",
+  "scenario": "List calls timed out after 30 seconds for 15 minutes. The customer is very angry, so a person must handle it.",
+  "cause": "outage",
+  "detail": null,
+  "route": "escalate",
+  "escalate_to": "support_lead",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [
+    "too_little_information",
+    "always_escalate",
+    "very_angry"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "service-status.md#server-errors",
+        "service-status.md#slow-responses"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_101753",
+        "req_101754",
+        "req_101755",
+        "req_101756",
+        "req_101757",
+        "req_101758",
+        "req_101759"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

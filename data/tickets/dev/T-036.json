@@ -1,0 +1,7 @@
+{
+  "id": "T-036",
+  "account_id": "acc_1008",
+  "subject": "Getting everything in one file",
+  "body": "We need every retail company in Germany as one file for an offline model. Looping over the list would take ages. Is there a faster route on our plan?",
+  "created_at": "2026-12-16T11:20:00Z"
+}

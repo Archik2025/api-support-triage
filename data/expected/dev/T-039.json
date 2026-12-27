@@ -1,0 +1,12 @@
+{
+  "ticket_id": "T-039",
+  "scenario": "The logs show only successful calls in that time, so the evidence conflicts with the message. The error may come from the customer's own system.",
+  "cause": "unknown",
+  "detail": null,
+  "route": "escalate",
+  "escalate_to": "support_lead",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [],
+  "required_evidence": []
+}

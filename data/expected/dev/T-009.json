@@ -1,0 +1,20 @@
+{
+  "ticket_id": "T-009",
+  "scenario": "Nothing is broken. The customer downloads the full list each night and wants only the changed records.",
+  "cause": "how_to",
+  "detail": null,
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "data-freshness.md#syncing-only-what-changed"
+      ],
+      "supports": "updated_since returns only changed records."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "ticket_id": "T-011",
+  "scenario": "Two keys are in use. The older one reached 365 days on 15 December, so only the server using it fails.",
+  "cause": "access",
+  "detail": "auth",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [
+    "wrong_blame"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "authentication.md#key-expiry"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_100769",
+        "req_100772",
+        "req_100774",
+        "req_100776",
+        "req_100778",
+        "req_100781",
+        "req_100784"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "ticket_id": "T-049",
+  "scenario": "The sync reads one page and treats everything else as deleted.",
+  "cause": "request",
+  "detail": "paging",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [
+    "wrong_blame"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "paging.md#reading-all-pages"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_101673",
+        "req_101675",
+        "req_101678",
+        "req_101681",
+        "req_101682"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

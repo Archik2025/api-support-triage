@@ -1,0 +1,7 @@
+{
+  "id": "T-069",
+  "account_id": "acc_1013",
+  "subject": "Tool crashes on every company",
+  "body": "Hello,\n\nOur stock tool has been crashing since this morning. The log says KeyError: 'industry' for each company it opens. Name and country still come through. Has something been taken off our access?\n\nLotte",
+  "created_at": "2026-12-18T12:20:00Z"
+}

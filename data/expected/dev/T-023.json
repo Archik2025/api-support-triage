@@ -1,0 +1,32 @@
+{
+  "ticket_id": "T-023",
+  "scenario": "The search has more matches than fit in one page, and the client reads only the first.",
+  "cause": "request",
+  "detail": "paging",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [
+    "wrong_blame"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "paging.md#reading-all-pages"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_100486",
+        "req_100487",
+        "req_100488",
+        "req_100489"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

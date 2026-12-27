@@ -1,0 +1,31 @@
+{
+  "ticket_id": "T-020",
+  "scenario": "The country was sent as a full name, not the code GB.",
+  "cause": "request",
+  "detail": "bad_request",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [
+    "wrong_blame"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "filters.md#country-and-industry-codes"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_100744",
+        "req_100745",
+        "req_100746"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

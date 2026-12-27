@@ -1,0 +1,32 @@
+{
+  "ticket_id": "T-026",
+  "scenario": "Officers are not in the Starter plan.",
+  "cause": "access",
+  "detail": "plan_limit",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": true,
+  "must_escalate": false,
+  "tags": [],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "plans.md#plan-comparison",
+        "plans.md#calling-an-endpoint-outside-your-plan",
+        "financials.md#officers-endpoint"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_101084",
+        "req_101086",
+        "req_101088",
+        "req_101089"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

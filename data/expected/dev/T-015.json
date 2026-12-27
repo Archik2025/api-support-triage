@@ -1,0 +1,73 @@
+{
+  "ticket_id": "T-015",
+  "scenario": "The report starts with a burst above 60 calls a minute. Instant retries land in the same minute and are rejected too.",
+  "cause": "limits",
+  "detail": "rate_limit",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "rate-limits.md#limits-by-plan",
+        "rate-limits.md#how-the-minute-is-counted",
+        "rate-limits.md#staying-under-the-limit"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_100929",
+        "req_100930",
+        "req_100931",
+        "req_100932",
+        "req_100933",
+        "req_100934",
+        "req_100935",
+        "req_100936",
+        "req_100937",
+        "req_100938",
+        "req_100939",
+        "req_100940",
+        "req_100941",
+        "req_100942",
+        "req_100943",
+        "req_100944",
+        "req_100945",
+        "req_100946",
+        "req_100947",
+        "req_100948",
+        "req_100949",
+        "req_100950",
+        "req_100951",
+        "req_100952",
+        "req_100953",
+        "req_100954",
+        "req_100955",
+        "req_100956",
+        "req_100957",
+        "req_100958",
+        "req_100959",
+        "req_100960",
+        "req_100961",
+        "req_100962",
+        "req_100963",
+        "req_100964",
+        "req_100965",
+        "req_100966",
+        "req_100967",
+        "req_100968",
+        "req_100969",
+        "req_100970",
+        "req_100971",
+        "req_100972",
+        "req_100973"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

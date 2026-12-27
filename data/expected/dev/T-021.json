@@ -1,0 +1,33 @@
+{
+  "ticket_id": "T-021",
+  "scenario": "per_page was set to 500. The maximum is 100.",
+  "cause": "request",
+  "detail": "bad_request",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [
+    "wrong_blame"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "paging.md#page-size"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_100834",
+        "req_100835",
+        "req_100836",
+        "req_100837",
+        "req_100838"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

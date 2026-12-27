@@ -1,0 +1,32 @@
+{
+  "ticket_id": "T-005",
+  "scenario": "The client reads only the first 100 of 340 results. The customer thinks records are missing.",
+  "cause": "request",
+  "detail": "paging",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [
+    "wrong_blame"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "paging.md#reading-all-pages"
+      ],
+      "supports": "Clients must keep reading while has_more is true."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_100381",
+        "req_100382",
+        "req_100383",
+        "req_100384"
+      ],
+      "supports": "The call had no page parameter, and no later page was requested."
+    }
+  ]
+}

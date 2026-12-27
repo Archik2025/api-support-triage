@@ -1,0 +1,7 @@
+{
+  "id": "T-021",
+  "account_id": "acc_1014",
+  "subject": "Bigger batches",
+  "body": "We raised our batch size to 500 to cut down on round trips and now the list call will not run at all. At 100 it was fine. Did something change on your end this week?\n\n— Tobiah, Sorrelgate",
+  "created_at": "2026-12-16T17:25:00Z"
+}

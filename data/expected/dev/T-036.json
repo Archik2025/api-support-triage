@@ -1,0 +1,21 @@
+{
+  "ticket_id": "T-036",
+  "scenario": "Nothing is broken. The account is on Scale and can create a bulk export.",
+  "cause": "how_to",
+  "detail": null,
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "exports.md#creating-an-export",
+        "exports.md#checking-an-export"
+      ],
+      "supports": "Explains the cause or the answer."
+    }
+  ]
+}

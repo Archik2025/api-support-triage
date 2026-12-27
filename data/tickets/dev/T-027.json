@@ -1,0 +1,7 @@
+{
+  "id": "T-027",
+  "account_id": "acc_1004",
+  "subject": "POST /exports returns 403",
+  "body": "POST /exports with country=DE gives 403. GET calls with the same key are OK, so the key is valid. Is the endpoint live yet or is this a bug?",
+  "created_at": "2026-12-18T14:40:00Z"
+}

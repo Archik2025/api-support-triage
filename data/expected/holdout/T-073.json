@@ -1,0 +1,30 @@
+{
+  "ticket_id": "T-073",
+  "scenario": "The link ended 24 hours after the file was ready. The auditor tried it two days later. A login would not help.",
+  "cause": "delivery",
+  "detail": "link_expired",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [
+    "wrong_blame"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "exports.md#expired-links",
+        "exports.md#checking-an-export"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "record",
+      "any_of": [
+        "ex_4119"
+      ],
+      "supports": "Shows the cause in our own records."
+    }
+  ]
+}

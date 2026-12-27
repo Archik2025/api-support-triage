@@ -1,0 +1,21 @@
+{
+  "ticket_id": "T-058",
+  "scenario": "Nothing is broken. Only successful requests count.",
+  "cause": "how_to",
+  "detail": null,
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "quotas.md#quota-by-plan",
+        "rate-limits.md#how-the-minute-is-counted"
+      ],
+      "supports": "Explains the cause or the answer."
+    }
+  ]
+}

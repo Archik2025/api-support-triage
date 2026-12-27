@@ -1,0 +1,39 @@
+{
+  "ticket_id": "T-032",
+  "scenario": "The financials endpoint returned 500 for 25 minutes.",
+  "cause": "outage",
+  "detail": null,
+  "route": "escalate",
+  "escalate_to": "engineering",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [
+    "too_little_information"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "service-status.md#server-errors"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_100707",
+        "req_100708",
+        "req_100709",
+        "req_100710",
+        "req_100711",
+        "req_100712",
+        "req_100713",
+        "req_100714",
+        "req_100715",
+        "req_100716",
+        "req_100717"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

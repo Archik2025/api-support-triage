@@ -1,0 +1,30 @@
+{
+  "ticket_id": "T-068",
+  "scenario": "The export failed on Larkfield's side. A longer wait in the customer's script would not help.",
+  "cause": "delivery",
+  "detail": "export_failed",
+  "route": "escalate",
+  "escalate_to": "engineering",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [
+    "wrong_blame"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "exports.md#export-records",
+        "exports.md#checking-an-export"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "record",
+      "any_of": [
+        "ex_4131"
+      ],
+      "supports": "Shows the cause in our own records."
+    }
+  ]
+}

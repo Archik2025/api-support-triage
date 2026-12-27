@@ -1,0 +1,7 @@
+{
+  "id": "T-055",
+  "account_id": "acc_1008",
+  "subject": "Exports",
+  "body": "Creating an export has failed on every attempt since 10. Same payload as yesterday, when it was fine.",
+  "created_at": "2026-12-21T10:35:00Z"
+}

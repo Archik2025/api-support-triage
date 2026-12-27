@@ -1,0 +1,29 @@
+{
+  "ticket_id": "T-069",
+  "scenario": "The API stopped sending the industry field. The docs promise that every field is always sent. Access is fine.",
+  "cause": "contract_mismatch",
+  "detail": "field_type",
+  "route": "escalate",
+  "escalate_to": "engineering",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [
+    "wrong_blame"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "companies.md#record-fields"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "record",
+      "any_of": [
+        "shape_303"
+      ],
+      "supports": "Shows the cause in our own records."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "T-044",
+  "account_id": "acc_1002",
+  "subject": "Your API can't cope with our import",
+  "body": "We have a list of 4,000 companies to enrich. Whenever the import runs, your side starts refusing after a few seconds. With a tiny test file there is no problem. We would expect a data provider to handle this kind of load. Is there a more powerful server we can point at?\n\nPriya",
+  "created_at": "2026-12-17T14:50:00Z"
+}

@@ -1,0 +1,30 @@
+{
+  "ticket_id": "T-031",
+  "scenario": "Two records describe the same company. The calls worked.",
+  "cause": "data_quality",
+  "detail": "duplicate",
+  "route": "escalate",
+  "escalate_to": "data_team",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "data-freshness.md#reporting-a-wrong-or-missing-record"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_100732",
+        "req_100733",
+        "req_100734",
+        "req_100737"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "ticket_id": "T-071",
+  "scenario": "The record has been in the web app for four days. The API should have it within 24 hours, and still returns 404.",
+  "cause": "api_behind_platform",
+  "detail": "api_differs",
+  "route": "escalate",
+  "escalate_to": "engineering",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "data-freshness.md#web-app-and-api"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "record",
+      "any_of": [
+        "cmp_503"
+      ],
+      "supports": "Shows the cause in our own records."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "T-019",
+  "account_id": "acc_1012",
+  "subject": "429 even at one call every ten seconds",
+  "body": "Our patient-supplier sync has been stuck since around 21:00 last night. We assumed we were too fast, so we slowed down to one call every 10 seconds, then one a minute. Still 429 on every single one. What else can we try?\n\nRegards,\nHenrike Solberg-Pike\nIlverton Health Ops",
+  "created_at": "2026-12-19T08:20:00Z"
+}

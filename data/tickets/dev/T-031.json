@@ -1,0 +1,7 @@
+{
+  "id": "T-031",
+  "account_id": "acc_1008",
+  "subject": "Same merchant twice",
+  "body": "co_21877 and co_66405 look like one and the same merchant: identical name, street and founding date. We onboarded them twice because of it. Which one should we keep?",
+  "created_at": "2026-12-14T09:35:00Z"
+}

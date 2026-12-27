@@ -1,0 +1,7 @@
+{
+  "id": "T-063",
+  "account_id": "acc_1009",
+  "subject": "Headcount has gone blank everywhere",
+  "body": "Hello,\n\nSince yesterday every company we sync shows an empty headcount. Has the data been removed? Our users sort by that field, so they noticed at once.\n\nWe have not touched the integration this month.\n\nMateus",
+  "created_at": "2026-12-16T10:10:00Z"
+}

@@ -1,0 +1,29 @@
+{
+  "ticket_id": "T-061",
+  "scenario": "The export says it is ready, but 16,306 of 48,210 rows were never written. The customer's loader and filters are fine.",
+  "cause": "delivery",
+  "detail": "export_incomplete",
+  "route": "escalate",
+  "escalate_to": "engineering",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [
+    "wrong_blame"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "exports.md#export-records"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "record",
+      "any_of": [
+        "ex_4107"
+      ],
+      "supports": "Shows the cause in our own records."
+    }
+  ]
+}

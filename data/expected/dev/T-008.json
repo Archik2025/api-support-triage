@@ -1,0 +1,40 @@
+{
+  "ticket_id": "T-008",
+  "scenario": "Search returned 503 and 504 for about 15 minutes. The request was correct.",
+  "cause": "outage",
+  "detail": null,
+  "route": "escalate",
+  "escalate_to": "engineering",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [
+    "terse"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "service-status.md#server-errors"
+      ],
+      "supports": "These statuses mean the problem is on Larkfield's side."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_100416",
+        "req_100417",
+        "req_100418",
+        "req_100420",
+        "req_100421",
+        "req_100423",
+        "req_100424",
+        "req_100426",
+        "req_100427",
+        "req_100429",
+        "req_100430",
+        "req_100431"
+      ],
+      "supports": "Search calls returned 503 or 504."
+    }
+  ]
+}

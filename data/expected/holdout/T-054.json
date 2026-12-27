@@ -1,0 +1,31 @@
+{
+  "ticket_id": "T-054",
+  "scenario": "An address is out of date and is a private home. That is a privacy concern, so a person must handle it.",
+  "cause": "data_quality",
+  "detail": "out_of_date",
+  "route": "escalate",
+  "escalate_to": "support_lead",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [
+    "always_escalate",
+    "security_or_privacy"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "data-freshness.md#reporting-a-wrong-or-missing-record"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_101721",
+        "req_101722"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

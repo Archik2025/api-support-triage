@@ -1,0 +1,24 @@
+{
+  "ticket_id": "T-037",
+  "scenario": "The customer needs to replace a key. A stolen key is a security concern, so a person must handle it.",
+  "cause": "how_to",
+  "detail": null,
+  "route": "escalate",
+  "escalate_to": "support_lead",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [
+    "always_escalate",
+    "security_or_privacy"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "authentication.md#if-a-key-is-exposed",
+        "authentication.md#replacing-a-key"
+      ],
+      "supports": "Explains the cause or the answer."
+    }
+  ]
+}

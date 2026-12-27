@@ -1,0 +1,7 @@
+{
+  "id": "T-039",
+  "account_id": "acc_1004",
+  "subject": "500 on every call since 9",
+  "body": "Every call has returned a 500 since 9 this morning. We have restarted everything twice. Request volumes are normal. Please confirm you are working on it.",
+  "created_at": "2026-12-17T10:40:00Z"
+}

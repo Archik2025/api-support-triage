@@ -1,0 +1,39 @@
+{
+  "ticket_id": "T-034",
+  "scenario": "List calls returned 504 for 20 minutes. The customer mentions legal action, so a person must handle it.",
+  "cause": "outage",
+  "detail": null,
+  "route": "escalate",
+  "escalate_to": "support_lead",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [
+    "always_escalate",
+    "legal_threat"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "service-status.md#server-errors",
+        "service-status.md#slow-responses"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_100451",
+        "req_100452",
+        "req_100453",
+        "req_100454",
+        "req_100455",
+        "req_100456",
+        "req_100457",
+        "req_100459",
+        "req_100460"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

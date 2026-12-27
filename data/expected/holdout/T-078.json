@@ -1,0 +1,29 @@
+{
+  "ticket_id": "T-078",
+  "scenario": "The third address was added to the web app under six hours earlier. The docs allow 24 hours, so nothing is broken yet.",
+  "cause": "api_behind_platform",
+  "detail": "api_catching_up",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [
+    "wrong_blame"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "data-freshness.md#web-app-and-api"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "record",
+      "any_of": [
+        "cmp_506"
+      ],
+      "supports": "Shows the cause in our own records."
+    }
+  ]
+}

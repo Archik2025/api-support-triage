@@ -1,0 +1,32 @@
+{
+  "ticket_id": "T-027",
+  "scenario": "Bulk exports need the Scale plan. This account is on Growth.",
+  "cause": "access",
+  "detail": "plan_limit",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": true,
+  "must_escalate": false,
+  "tags": [
+    "wrong_blame"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "plans.md#plan-comparison",
+        "plans.md#calling-an-endpoint-outside-your-plan"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_101453",
+        "req_101454",
+        "req_101456"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

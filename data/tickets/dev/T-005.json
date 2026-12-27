@@ -1,0 +1,7 @@
+{
+  "id": "T-005",
+  "account_id": "acc_1005",
+  "subject": "Missing Irish software companies",
+  "body": "Hello,\n\nWe are evaluating your data for our Dublin sales team. The console shows 340 software companies in Ireland, but the API only gives us 100 of them. I ran it four times and it is the same 100 each time.\n\nIt looks like 240 records never made it into the API. When will they be added?\n\nKind regards,\nSaoirse\nBrindlewick Leads",
+  "created_at": "2026-12-09T16:02:00Z"
+}

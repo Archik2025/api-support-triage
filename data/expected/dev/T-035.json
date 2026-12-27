@@ -1,0 +1,20 @@
+{
+  "ticket_id": "T-035",
+  "scenario": "Nothing is broken. GET /usage gives the answer.",
+  "cause": "how_to",
+  "detail": null,
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "quotas.md#checking-your-usage"
+      ],
+      "supports": "Explains the cause or the answer."
+    }
+  ]
+}

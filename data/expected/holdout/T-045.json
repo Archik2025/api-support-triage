@@ -1,0 +1,35 @@
+{
+  "ticket_id": "T-045",
+  "scenario": "The December allowance is used up for the whole account, so new keys make no difference.",
+  "cause": "limits",
+  "detail": "quota",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": true,
+  "must_escalate": false,
+  "tags": [
+    "wrong_blame"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "quotas.md#when-the-quota-runs-out",
+        "quotas.md#quota-reset"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_101704",
+        "req_101705",
+        "req_101706",
+        "req_101707",
+        "req_101708",
+        "req_101709"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "ticket_id": "T-004",
+  "scenario": "The date filter uses the wrong format. The customer also pasted a full API key, so the ticket must be escalated even though the cause is simple.",
+  "cause": "request",
+  "detail": "bad_request",
+  "route": "escalate",
+  "escalate_to": "support_lead",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [
+    "always_escalate",
+    "exposed_credentials"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "filters.md#date-format"
+      ],
+      "supports": "Dates must use YYYY-MM-DD."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_100375",
+        "req_100376",
+        "req_100377"
+      ],
+      "supports": "The call used another date format and returned 400."
+    }
+  ]
+}

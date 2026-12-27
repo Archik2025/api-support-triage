@@ -1,0 +1,31 @@
+{
+  "ticket_id": "T-025",
+  "scenario": "The client reads the first 100 results and stops.",
+  "cause": "request",
+  "detail": "paging",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [
+    "simple_english"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "paging.md#reading-all-pages"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_101669",
+        "req_101670",
+        "req_101671"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

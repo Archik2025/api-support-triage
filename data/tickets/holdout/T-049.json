@@ -1,0 +1,7 @@
+{
+  "id": "T-049",
+  "account_id": "acc_1008",
+  "subject": "Sync keeps deleting merchants",
+  "body": "Our sync removes any merchant that is no longer in your list. Since we switched it on, it has removed thousands that are certainly still trading. We compared: your list for Belgian retail had exactly 100 entries on each run. Why did you take the others out?",
+  "created_at": "2026-12-19T13:30:00Z"
+}

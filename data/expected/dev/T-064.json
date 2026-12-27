@@ -1,0 +1,29 @@
+{
+  "ticket_id": "T-064",
+  "scenario": "The record was merged into co_64388. The docs promise that an old ID works for 12 months, but the API returns 404.",
+  "cause": "contract_mismatch",
+  "detail": "merged_id",
+  "route": "escalate",
+  "escalate_to": "engineering",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "companies.md#merged-records"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_101766",
+        "req_101767",
+        "req_101768"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

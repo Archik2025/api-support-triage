@@ -1,0 +1,34 @@
+{
+  "ticket_id": "T-055",
+  "scenario": "Creating an export returned 500 and 503 for half an hour.",
+  "cause": "outage",
+  "detail": null,
+  "route": "escalate",
+  "escalate_to": "engineering",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "service-status.md#server-errors"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_101738",
+        "req_101739",
+        "req_101740",
+        "req_101741",
+        "req_101742",
+        "req_101743",
+        "req_101744",
+        "req_101745"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

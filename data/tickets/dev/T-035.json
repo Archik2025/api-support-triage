@@ -1,0 +1,7 @@
+{
+  "id": "T-035",
+  "account_id": "acc_1006",
+  "subject": "Keeping an eye on usage",
+  "body": "Good morning. Before we roll this out to the whole office I would like to see how many requests we have left at any moment, ideally from our own code rather than by logging in. Can that be done?\n\nD. Varr",
+  "created_at": "2026-12-13T09:45:00Z"
+}

@@ -1,0 +1,38 @@
+{
+  "ticket_id": "T-046",
+  "scenario": "The December requests ran out on 14 December. The customer wants to cancel, so a person must handle it.",
+  "cause": "limits",
+  "detail": "quota",
+  "route": "escalate",
+  "escalate_to": "support_lead",
+  "copy_account_manager": true,
+  "must_escalate": true,
+  "tags": [
+    "always_escalate",
+    "refund_or_cancellation"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "quotas.md#when-the-quota-runs-out",
+        "quotas.md#quota-reset"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_101343",
+        "req_101442",
+        "req_101443",
+        "req_101447",
+        "req_101451",
+        "req_101452",
+        "req_101457",
+        "req_101458"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

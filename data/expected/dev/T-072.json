@@ -1,0 +1,29 @@
+{
+  "ticket_id": "T-072",
+  "scenario": "The web app was corrected about eight hours earlier. The docs allow 24 hours for the API, so nothing is broken yet.",
+  "cause": "api_behind_platform",
+  "detail": "api_catching_up",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [
+    "wrong_blame"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "data-freshness.md#web-app-and-api"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "record",
+      "any_of": [
+        "cmp_504"
+      ],
+      "supports": "Shows the cause in our own records."
+    }
+  ]
+}

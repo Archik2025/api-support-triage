@@ -1,0 +1,7 @@
+{
+  "id": "T-047",
+  "account_id": "acc_1009",
+  "subject": "filter size of company",
+  "body": "Dear support, I want company with more than 50 worker. I write employees_min=50+ and answer is error. If I write nothing it work but then too much company. What is correct to write? Thanks and good day, Ilse",
+  "created_at": "2026-12-20T16:00:00Z"
+}

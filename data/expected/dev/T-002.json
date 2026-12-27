@@ -1,0 +1,76 @@
+{
+  "ticket_id": "T-002",
+  "scenario": "A backfill sent 84 calls a minute on a 60-a-minute plan. The customer thinks the monthly allowance is being miscounted.",
+  "cause": "limits",
+  "detail": "rate_limit",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [
+    "wrong_blame"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "rate-limits.md#limits-by-plan"
+      ],
+      "supports": "Starter allows 60 requests per minute."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_100266",
+        "req_100267",
+        "req_100268",
+        "req_100269",
+        "req_100270",
+        "req_100271",
+        "req_100272",
+        "req_100273",
+        "req_100274",
+        "req_100275",
+        "req_100276",
+        "req_100277",
+        "req_100278",
+        "req_100279",
+        "req_100280",
+        "req_100281",
+        "req_100282",
+        "req_100283",
+        "req_100284",
+        "req_100285",
+        "req_100286",
+        "req_100287",
+        "req_100288",
+        "req_100289",
+        "req_100350",
+        "req_100351",
+        "req_100352",
+        "req_100353",
+        "req_100354",
+        "req_100355",
+        "req_100356",
+        "req_100357",
+        "req_100358",
+        "req_100359",
+        "req_100360",
+        "req_100361",
+        "req_100362",
+        "req_100363",
+        "req_100364",
+        "req_100365",
+        "req_100366",
+        "req_100367",
+        "req_100368",
+        "req_100369",
+        "req_100370",
+        "req_100371",
+        "req_100372",
+        "req_100373"
+      ],
+      "supports": "Calls above 60 in the minute return 429 rate_limited."
+    }
+  ]
+}

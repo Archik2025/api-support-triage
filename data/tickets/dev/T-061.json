@@ -1,0 +1,7 @@
+{
+  "id": "T-061",
+  "account_id": "acc_1011",
+  "subject": "Export smaller than last week",
+  "body": "Morning,\n\nThis week's export loaded with no errors, but we ended up with far fewer companies than last Tuesday. Same filters. I assumed our loader was dropping rows and spent yesterday evening on it, and found nothing.\n\nDid the filters change on your side?\n\nRhona",
+  "created_at": "2026-12-15T08:35:00Z"
+}

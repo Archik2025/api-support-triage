@@ -1,0 +1,28 @@
+{
+  "ticket_id": "T-007",
+  "scenario": "One record shows 12 employees. The company's public report says about 1,150. The API call itself worked.",
+  "cause": "data_quality",
+  "detail": "wrong_value",
+  "route": "escalate",
+  "escalate_to": "data_team",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "data-freshness.md#reporting-a-wrong-or-missing-record"
+      ],
+      "supports": "The data team checks reported records."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_100410",
+        "req_100411"
+      ],
+      "supports": "The record was returned with status 200."
+    }
+  ]
+}

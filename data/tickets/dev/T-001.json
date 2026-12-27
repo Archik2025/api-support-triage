@@ -1,0 +1,7 @@
+{
+  "id": "T-001",
+  "account_id": "acc_1001",
+  "subject": "Did you change something last night??",
+  "body": "Hi,\n\nOur import job has run every 15 minutes since last winter without a single problem. It stopped at midnight. We have not deployed anything in two weeks, so this has to be a change on your servers.\n\nCan you roll it back please? Our dispatch team works from this data.\n\nThanks,\nJoren",
+  "created_at": "2026-12-08T08:24:00Z"
+}

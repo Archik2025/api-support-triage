@@ -1,0 +1,41 @@
+{
+  "ticket_id": "T-017",
+  "scenario": "The map loads a company for every pin, which used all 10,000 December requests by 14 December.",
+  "cause": "limits",
+  "detail": "quota",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": true,
+  "must_escalate": false,
+  "tags": [
+    "wrong_blame"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "quotas.md#when-the-quota-runs-out",
+        "quotas.md#quota-by-plan"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_100743",
+        "req_100749",
+        "req_100755",
+        "req_100760",
+        "req_100761",
+        "req_100763",
+        "req_100766",
+        "req_100768",
+        "req_100770",
+        "req_100773",
+        "req_100775",
+        "req_100780"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

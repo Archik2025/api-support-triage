@@ -1,0 +1,27 @@
+{
+  "ticket_id": "T-066",
+  "scenario": "The web app changed under five hours earlier. The docs allow 24 hours, so nothing is broken yet.",
+  "cause": "api_behind_platform",
+  "detail": "api_catching_up",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "data-freshness.md#web-app-and-api"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "record",
+      "any_of": [
+        "cmp_502"
+      ],
+      "supports": "Shows the cause in our own records."
+    }
+  ]
+}

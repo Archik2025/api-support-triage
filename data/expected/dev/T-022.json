@@ -1,0 +1,33 @@
+{
+  "ticket_id": "T-022",
+  "scenario": "There is no city filter. Unknown parameters are rejected.",
+  "cause": "request",
+  "detail": "bad_request",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": false,
+  "must_escalate": false,
+  "tags": [
+    "wrong_blame"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "filters.md#unknown-parameters",
+        "filters.md#available-filters"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_101445",
+        "req_101446",
+        "req_101448",
+        "req_101449"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

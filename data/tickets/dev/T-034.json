@@ -1,0 +1,7 @@
+{
+  "id": "T-034",
+  "account_id": "acc_1009",
+  "subject": "Nightly load failed again, contract",
+  "body": "The load failed from 02:00 with gateway timeouts on every attempt. Our agreement guarantees availability during that window. Our legal team is now reviewing whether this is a breach of contract, so please send a written explanation.\n\nMateus Oliveiro-Banks\nHead of Data, Fennimar",
+  "created_at": "2026-12-12T09:15:00Z"
+}

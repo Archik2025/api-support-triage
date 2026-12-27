@@ -1,0 +1,27 @@
+{
+  "ticket_id": "T-065",
+  "scenario": "The web app got the 2025 accounts seven days ago. The docs say the API follows within 24 hours, and it has not.",
+  "cause": "api_behind_platform",
+  "detail": "api_differs",
+  "route": "escalate",
+  "escalate_to": "engineering",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "data-freshness.md#web-app-and-api"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "record",
+      "any_of": [
+        "cmp_501"
+      ],
+      "supports": "Shows the cause in our own records."
+    }
+  ]
+}

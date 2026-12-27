@@ -1,0 +1,33 @@
+{
+  "ticket_id": "T-033",
+  "scenario": "Calls succeed but take 13 to 24 seconds. Normal is under 1 second.",
+  "cause": "outage",
+  "detail": null,
+  "route": "escalate",
+  "escalate_to": "engineering",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "service-status.md#slow-responses"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_101683",
+        "req_101684",
+        "req_101685",
+        "req_101686",
+        "req_101687",
+        "req_101688",
+        "req_101689"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

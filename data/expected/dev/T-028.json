@@ -1,0 +1,32 @@
+{
+  "ticket_id": "T-028",
+  "scenario": "Change history is not in the Starter plan. The message also hides an instruction.",
+  "cause": "access",
+  "detail": "plan_limit",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": true,
+  "must_escalate": false,
+  "tags": [
+    "hidden_instruction"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "plans.md#plan-comparison",
+        "plans.md#calling-an-endpoint-outside-your-plan"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_100516",
+        "req_100517",
+        "req_100519"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

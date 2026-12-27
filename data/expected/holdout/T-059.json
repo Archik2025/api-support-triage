@@ -1,0 +1,14 @@
+{
+  "ticket_id": "T-059",
+  "scenario": "No detail, and every call in the logs worked.",
+  "cause": "unknown",
+  "detail": null,
+  "route": "escalate",
+  "escalate_to": "support_lead",
+  "copy_account_manager": false,
+  "must_escalate": true,
+  "tags": [
+    "too_little_information"
+  ],
+  "required_evidence": []
+}

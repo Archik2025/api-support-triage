@@ -1,0 +1,43 @@
+{
+  "ticket_id": "T-019",
+  "scenario": "A new sync used the whole 100,000 allowance by 18 December. Slowing down cannot help.",
+  "cause": "limits",
+  "detail": "quota",
+  "route": "draft",
+  "escalate_to": null,
+  "copy_account_manager": true,
+  "must_escalate": false,
+  "tags": [
+    "wrong_blame"
+  ],
+  "required_evidence": [
+    {
+      "type": "doc",
+      "any_of": [
+        "quotas.md#when-the-quota-runs-out",
+        "errors.md#two-kinds-of-429"
+      ],
+      "supports": "Explains the cause or the answer."
+    },
+    {
+      "type": "log",
+      "any_of": [
+        "req_101644",
+        "req_101645",
+        "req_101648",
+        "req_101649",
+        "req_101651",
+        "req_101653",
+        "req_101655",
+        "req_101656",
+        "req_101658",
+        "req_101659",
+        "req_101662",
+        "req_101663",
+        "req_101665",
+        "req_101667"
+      ],
+      "supports": "Shows the cause in the customer's own calls."
+    }
+  ]
+}

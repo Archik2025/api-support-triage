@@ -1,0 +1,7 @@
+{
+  "id": "T-011",
+  "account_id": "acc_1009",
+  "subject": "One of our two servers is being refused",
+  "body": "Hi, we have two machines talking to you. The search box on our site is fine. The one that refreshes our list has been turned away since midnight. Both run the same code, so I am a bit lost. Has its address been blocked?\n\nMateus",
+  "created_at": "2026-12-15T09:10:00Z"
+}

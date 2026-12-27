@@ -1,0 +1,7 @@
+{
+  "id": "T-066",
+  "account_id": "acc_1004",
+  "subject": "App says 340, API says 212",
+  "body": "Quick one. co_47315 has 340 employees in the app and 212 from the API. I pulled both a few minutes ago. Is the API reading from an old copy? We are about to publish a table with this in it.\n\nPellmere Insight",
+  "created_at": "2026-12-17T14:05:00Z"
+}

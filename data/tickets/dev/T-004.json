@@ -1,0 +1,7 @@
+{
+  "id": "T-004",
+  "account_id": "acc_1004",
+  "subject": "founded_after filter broken?",
+  "body": "Trying to get German companies founded after 1 Feb 2020. Always a 400. Without founded_after it works.\n\ncurl -H 'X-Api-Key: lf_live_acc1004_9f3kQ7tZ2mXv8LrB' 'https://api.larkfield.example/v1/companies?country=DE&founded_after=01/02/2020'\n\nI also tried 2020/02/01, same thing.",
+  "created_at": "2026-12-09T13:22:00Z"
+}

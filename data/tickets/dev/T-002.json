@@ -1,0 +1,7 @@
+{
+  "id": "T-002",
+  "account_id": "acc_1002",
+  "subject": "429s but we've used about 20% of our allowance",
+  "body": "Hey team, getting 429 on roughly a third of calls this morning while loading a list of company IDs. Your console says we've used just over 2,000 of 10,000 for December so the counter on your side must be wrong. Can someone fix the count?\n\nWe start four workers at once if that matters.\n\nPriya, Quenlow",
+  "created_at": "2026-12-09T10:31:00Z"
+}
